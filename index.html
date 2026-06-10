@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rule-Based Chatbot</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chatbot {
+            width: 100%;
+            max-width: 440px;
+            height: 620px;
+            background: #ffffff;
+            border: 1px solid #d8dee8;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(31, 41, 55, 0.16);
+        }
+
+        .chatbot-header {
+            background: #2563eb;
+            color: #ffffff;
+            padding: 18px 20px;
+        }
+
+        .chatbot-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .chatbot-header p {
+            margin: 6px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            max-width: 82%;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .bot {
+            background: #e5e7eb;
+            color: #111827;
+            margin-right: auto;
+        }
+
+        .user {
+            background: #2563eb;
+            color: #ffffff;
+            margin-left: auto;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid #d8dee8;
+            background: #ffffff;
+        }
+
+        .chat-form input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .chat-form input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        .chat-form button {
+            border: 0;
+            border-radius: 6px;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 0 18px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .chat-form button:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 0;
+                align-items: stretch;
+            }
+
+            .chatbot {
+                max-width: none;
+                height: 100vh;
+                border-radius: 0;
+                border: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="chatbot">
+        <header class="chatbot-header">
+            <h1>Rule-Based Chatbot</h1>
+            <p>Try: hi, how are you, help, or bye</p>
+        </header>
+
+        <section class="messages" id="messages">
+            <div class="message bot">Hello! I am a simple rule-based chatbot.</div>
+        </section>
+
+        <form class="chat-form" id="chatForm">
+            <input type="text" id="userInput" placeholder="Type your message..." autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </main>
+
+    <script>
+        const chatForm = document.getElementById("chatForm");
+        const userInput = document.getElementById("userInput");
+        const messages = document.getElementById("messages");
+
+        function getBotResponse(input) {
+            const message = input.toLowerCase().trim();
+
+            if (message === "hi" || message === "hello" || message === "hey") {
+                return "Hello! How can I help you today?";
+            } else if (message === "how are you" || message === "how are you?") {
+                return "I'm doing well. Thanks for asking!";
+            } else if (message === "what is your name" || message === "what is your name?") {
+                return "I am a simple rule-based chatbot.";
+            } else if (message === "help" || message === "what can you do" || message === "what can you do?") {
+                return "I can respond to greetings, simple questions, and exit commands.";
+            } else if (message === "bye" || message === "exit" || message === "quit" || message === "goodbye") {
+                return "Goodbye! Refresh the page to start again.";
+            } else {
+                return "Sorry, I don't understand that. Please try another message.";
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messageElement = document.createElement("div");
+            messageElement.className = `message ${sender}`;
+            messageElement.textContent = text;
+            messages.appendChild(messageElement);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        chatForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const text = userInput.value.trim();
+            if (text === "") {
+                return;
+            }
+
+            addMessage(text, "user");
+            addMessage(getBotResponse(text), "bot");
+
+            userInput.value = "";
+            userInput.focus();
+        });
+    </script>
+</body>
+</html>
